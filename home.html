@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+  <div class="p-5 mb-4 bg-light rounded-3">
+    <h1>Welcome to Our Company</h1>
+    <p class="lead">We provide building, roads & bridges, electrical, cleaning and supplies services.</p>
+  </div>
+
+  <h3>Our Services</h3>
+  <div class="row">
+    {% for c in categories %}
+      <div class="col-md-4">
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">{{ c.name }}</h5>
+            <p class="card-text">{{ c.description|truncatewords:20 }}</p>
+            <a href="{% url 'core:services' %}" class="btn btn-outline-primary">View Services</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No categories yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

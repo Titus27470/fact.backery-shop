@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+{% block title %}Services{% endblock %}
+{% block content %}
+  <h2>Services</h2>
+  {% for cat in categories %}
+    <div class="mb-4">
+      <h4>{{ cat.name }}</h4>
+      <p>{{ cat.description }}</p>
+      <ul>
+        {% for s in cat.services.all %}
+          <li><a href="{% url 'core:service_detail' s.slug %}">{{ s.title }}</a></li>
+        {% empty %}
+          <li>No services yet in this category.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+{% endblock %}
